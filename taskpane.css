@@ -119,6 +119,7 @@ p.hint { margin: 6px 0 0; }
 
 @media (max-width: 420px) {
   .page { padding: 20px 16px; margin: 0; }
+  .page p { text-align: left; }
 }
 
 /* Touch screens: 16px inputs stop iOS zooming on focus; larger tap targets;
