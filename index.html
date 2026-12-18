@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Will Builder (preview)</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>Will Builder</h1>
+    <nav class="tabs" role="tablist">
+      <button id="tabbtn-will" class="tab is-active" role="tab" aria-selected="true">Will</button>
+      <button id="tabbtn-codes" class="tab" role="tab" aria-selected="false">Codes</button>
+    </nav>
+  </header>
+
+  <div id="mode-note" class="note" hidden>Preview mode: this page is open outside Word, so "Create will" shows a preview instead of writing to a document. The clause wording is sample text only.</div>
+
+  <!-- ===================== WILL TAB ===================== -->
+  <main id="tab-will">
+    <section>
+      <h2>Client</h2>
+      <label>Full name <input id="client-name" type="text" autocomplete="off" /></label>
+      <label>Address <input id="client-address" type="text" autocomplete="off" /></label>
+      <label>Occupation <span class="hint">(optional)</span> <input id="client-occupation" type="text" autocomplete="off" /></label>
+    </section>
+
+    <section>
+      <h2>Add codes</h2>
+      <div class="row">
+        <input id="code-search" type="text" autocomplete="off" placeholder="Codes or search, Enter" title="Type one or more codes (REV1, EXE1) or a search word, then press Enter" />
+        <select id="cat-filter" aria-label="Category"></select>
+      </div>
+      <ul id="results" class="results"></ul>
+    </section>
+
+    <section>
+      <h2>This will <span id="sel-count" class="hint"></span></h2>
+      <ol id="selected" class="selected"></ol>
+      <p id="selected-empty" class="hint">No codes yet. Add codes above; they appear here in the order they will be numbered.</p>
+      <button id="add-free" class="btn">+ Free-text clause</button>
+    </section>
+
+    <section>
+      <h2>Layout</h2>
+      <label class="check"><input id="opt-headings" type="checkbox" /> Clause headings</label>
+      <label class="check"><input id="opt-footer" type="checkbox" /> Signing line and page numbers at the foot of each page</label>
+      <label>Attestation clause <select id="opt-attestation"></select></label>
+      <div id="attestation-fields"></div>
+    </section>
+  </main>
+
+  <!-- ===================== CODES TAB ===================== -->
+  <main id="tab-codes" hidden>
+    <section>
+      <div class="row wrap">
+        <button id="lib-new" class="btn">+ New code</button>
+        <button id="lib-import" class="btn">Import</button>
+        <button id="lib-export" class="btn">Export</button>
+        <button id="lib-reset" class="btn">Reset</button>
+        <input id="lib-file" type="file" accept=".json,.csv,.txt" hidden />
+      </div>
+      <p class="hint">Import takes a .json export, or a .csv with the columns Code, Title, Category, Text. Codes saved here stay on this computer.</p>
+      <div id="lib-confirm" class="confirm" hidden></div>
+    </section>
+
+    <section id="lib-editor" class="editor" hidden>
+      <h2 id="lib-editor-title">New code</h2>
+      <div class="row">
+        <label class="grow0">Code <input id="ed-code" type="text" autocomplete="off" /></label>
+        <label>Category <input id="ed-category" type="text" autocomplete="off" list="cat-list" /></label>
+        <datalist id="cat-list"></datalist>
+      </div>
+      <label>Title <input id="ed-title" type="text" autocomplete="off" /></label>
+      <label>Wording
+        <textarea id="ed-text" rows="8"></textarea>
+      </label>
+      <p class="hint">One paragraph per line. Start a line with "* " for (a), (b) and "** " for (i), (ii). Put [Square brackets] around anything to fill in for each will.</p>
+      <div class="row">
+        <button id="ed-save" class="btn primary">Save code</button>
+        <button id="ed-cancel" class="btn">Cancel</button>
+      </div>
+      <p id="ed-error" class="error" hidden></p>
+    </section>
+
+    <section>
+      <input id="lib-search" type="text" autocomplete="off" placeholder="Search codes" />
+      <ul id="lib-list" class="results lib"></ul>
+    </section>
+  </main>
+
+  <!-- ===================== ACTION BAR ===================== -->
+  <footer id="actions" class="actions">
+    <div id="status" class="status" role="status" hidden></div>
+    <div id="confirm" class="confirm" hidden></div>
+    <div class="row">
+      <button id="create" class="btn primary grow">Create will</button>
+      <button id="preview" class="btn">Preview</button>
+      <button id="clear" class="btn">Clear</button>
+    </div>
+  </footer>
+
+  <div id="preview-pane" class="preview" hidden>
+    <div class="preview-bar">
+      <strong>Preview</strong>
+      <button id="preview-close" class="btn">Close</button>
+    </div>
+    <div id="preview-page" class="page"></div>
+  </div>
+
+  <script src="clauses.js"></script>
+  <script src="will-builder.js"></script>
+  <script src="taskpane.js"></script>
+</body>
+</html>
